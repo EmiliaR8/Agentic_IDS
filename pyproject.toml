@@ -1,0 +1,29 @@
+[project]
+name = "agentic-ids"
+version = "0.1.0"
+description = "Agentic Network IDS: LLM-orchestrated classifier + drift detector pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "scapy>=2.6.1",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "pyyaml>=6.0",
+    "pyarrow>=17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
