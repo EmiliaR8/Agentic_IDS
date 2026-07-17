@@ -1,0 +1,51 @@
+%YAML 1.1
+---
+# Minimal Suricata config for OFFLINE pcap analysis (agentic_ids stage 1).
+# No live-capture (af-packet/pf-ring/etc.) sections -- this is only ever
+# invoked as `suricata -r <pcap> -c this-file -l <logdir> -k none`.
+#
+# Assumes the standard Debian/Ubuntu suricata package layout for
+# classification-file/reference-config-file (installed alongside the
+# `suricata` apt package). default-rule-path is overridden per-invocation
+# via `--set default-rule-path=...` by the Python wrapper, so ET Open rules
+# fetched locally (see scripts/acquire_et_open_rules.sh) don't need to live
+# at a fixed path.
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: "1521"
+    SSH_PORTS: "22"
+    DNP3_PORTS: "20000"
+    MODBUS_PORTS: "502"
+
+default-rule-path: config/rules
+rule-files:
+  - "*.rules"
+
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config
+
+default-log-dir: /var/log/suricata/
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            payload: no
+            metadata: yes
+            http-body: no
+            tagged-packets: no
+
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes

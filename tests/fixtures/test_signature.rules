@@ -1,0 +1,1 @@
+alert tcp any any -> any 80 (msg:"TEST HTTP GET on port 80"; flow:to_server; content:"GET"; http_method; sid:1000001; rev:1;)

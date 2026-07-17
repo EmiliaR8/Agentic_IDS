@@ -13,4 +13,9 @@ data/processed/*
 *.pcap
 *.pcapng
 
+# ET Open rules are fetched separately (scripts/acquire_et_open_rules.sh) --
+# don't commit the feed itself, keep the destination dir tracked.
+config/rules/*
+!config/rules/.gitkeep
+
 .DS_Store
